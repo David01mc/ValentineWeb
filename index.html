@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Para Sari 💕</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            transition: background 0.8s ease;
+        }
+
+        /* Estados del fondo */
+        .bg-happy {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fad0c4 100%);
+        }
+
+        .bg-level-0 {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fad0c4 100%);
+        }
+
+        .bg-level-1 {
+            background: linear-gradient(135deg, #d4a5a5 0%, #e8c4c4 50%, #dbb8b8 100%);
+        }
+
+        .bg-level-2 {
+            background: linear-gradient(135deg, #a89090 0%, #c4b0b0 50%, #b8a0a0 100%);
+        }
+
+        .bg-level-3 {
+            background: linear-gradient(135deg, #706060 0%, #908080 50%, #807070 100%);
+        }
+
+        .bg-success {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff8e8e 30%, #ffc0cb 60%, #ffb6c1 100%);
+            animation: rainbowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes rainbowPulse {
+            0%, 100% { filter: hue-rotate(0deg) brightness(1); }
+            50% { filter: hue-rotate(20deg) brightness(1.1); }
+        }
+
+        .container {
+            text-align: center;
+            padding: 50px 60px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 40px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15);
+            max-width: 500px;
+            transition: all 0.5s ease;
+        }
+
+        .container.sad {
+            background: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .gif-container {
+            margin-bottom: 25px;
+        }
+
+        .gif-container img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        h1 {
+            color: #e74c3c;
+            font-size: 1.8rem;
+            margin-bottom: 35px;
+            font-weight: 700;
+            transition: all 0.5s ease;
+            line-height: 1.4;
+        }
+
+        h1.sad-text {
+            color: #666;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+            color: white;
+            padding: 18px 50px;
+            font-size: 1.3rem;
+            box-shadow: 0 8px 25px rgba(238, 90, 90, 0.4);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 35px rgba(238, 90, 90, 0.5);
+        }
+
+        #noBtn {
+            background: linear-gradient(135deg, #a0a0a0, #888888);
+            color: white;
+            padding: 14px 35px;
+            font-size: 1.1rem;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        #noBtn:hover {
+            background: linear-gradient(135deg, #888888, #707070);
+        }
+
+        .pulse {
+            animation: pulse 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite;
+        }
+
+        .glow {
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 20px #ff6b6b, 0 0 40px #ff6b6b; }
+            100% { box-shadow: 0 0 30px #ff4757, 0 0 60px #ff4757, 0 0 90px #ff6b6b; }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-10px); }
+            40% { transform: translateX(10px); }
+            60% { transform: translateX(-10px); }
+            80% { transform: translateX(10px); }
+        }
+
+        .emoji {
+            position: fixed;
+            pointer-events: none;
+            animation: fall linear forwards;
+            z-index: 1000;
+            font-size: 2.5rem;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        .success-container {
+            display: none;
+        }
+
+        .success-container h1 {
+            font-size: 2.5rem;
+            color: #ff4757;
+            margin-bottom: 20px;
+        }
+
+        .success-container p {
+            font-size: 1.5rem;
+            color: #ff6b6b;
+            margin-top: 15px;
+        }
+
+        .heart-float {
+            position: fixed;
+            font-size: 2rem;
+            animation: floatUp 4s ease-out forwards;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0);
+                opacity: 0;
+            }
+            10% {
+                transform: translateY(-20px) scale(1);
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Estilo para el botón cuando huye */
+        #noBtn.running {
+            position: fixed;
+            z-index: 9999;
+            transition: left 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                        top 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #noBtn.nervous {
+            animation: nervous 0.1s ease-in-out infinite;
+        }
+
+        #noBtn.scared {
+            animation: scared 0.05s ease-in-out infinite;
+        }
+
+        @keyframes nervous {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-2px) rotate(-1deg); }
+            75% { transform: translateX(2px) rotate(1deg); }
+        }
+
+        @keyframes scared {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-3px, -1px) rotate(-2deg); }
+            50% { transform: translate(2px, 1px) rotate(1deg); }
+            75% { transform: translate(-1px, 2px) rotate(-1deg); }
+        }
+    </style>
+</head>
+<body class="bg-level-0">
+    <div class="container" id="mainContainer">
+        <!-- Contenido principal -->
+        <div id="mainContent">
+            <div class="gif-container">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcGJwNnBqOGFqbzV4OGJqcnRxcmxhMHNiYWh5Y2Q5bWJhOG9qOGFxZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l0HlOvJ7yaacpuSas/giphy.gif" alt="Cute bear" id="bearGif">
+            </div>
+            <h1 id="question">¿Sari quieres ser mi Valentine?</h1>
+            <div class="buttons" id="buttons">
+                <button id="yesBtn">Sí</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <!-- Contenido de éxito -->
+        <div class="success-container" id="successContainer">
+            <div class="gif-container">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNnV4M2JhbWlqZzQwOHdtd2hocXBvenRtczhiNjFiMmk3aTMxMWFtYSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif" alt="Happy bear">
+            </div>
+            <h1>¡SÍÍÍÍ!</h1>
+            <p>¡Sabía que dirías que sí! 💕</p>
+        </div>
+    </div>
+
+    <script>
+        let noCount = 0;
+        const question = document.getElementById('question');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const mainContent = document.getElementById('mainContent');
+        const successContainer = document.getElementById('successContainer');
+        const mainContainer = document.getElementById('mainContainer');
+        const bearGif = document.getElementById('bearGif');
+        const body = document.body;
+
+        // Tamaños progresivos del botón Sí
+        const yesSizes = [
+            { padding: '18px 50px', fontSize: '1.3rem' },
+            { padding: '22px 60px', fontSize: '1.5rem' },
+            { padding: '28px 75px', fontSize: '1.8rem' },
+            { padding: '35px 90px', fontSize: '2.2rem' }
+        ];
+
+        // Tamaños progresivos del botón No
+        const noSizes = [
+            { padding: '14px 35px', fontSize: '1.1rem' },
+            { padding: '10px 25px', fontSize: '0.95rem' },
+            { padding: '7px 18px', fontSize: '0.8rem' },
+            { padding: '5px 12px', fontSize: '0.65rem' }
+        ];
+
+        // Mensajes y GIFs progresivos
+        const states = [
+            {
+                message: '¿Sari quieres ser mi Valentine?',
+                gif: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcGJwNnBqOGFqbzV4OGJqcnRxcmxhMHNiYWh5Y2Q5bWJhOG9qOGFxZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l0HlOvJ7yaacpuSas/giphy.gif'
+            },
+            {
+                message: '¿Estás segura? 🥺',
+                gif: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExcTRuYnNhMnVpNmZtN3Z5dzJvcDl4MG9sOGJnbDBxM3N6ZjhyYTVvZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/OPU6wzx8JrHna/giphy.gif'
+            },
+            {
+                message: '¿De verdad...? 😢',
+                gif: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExaG5yMjNqMnBhcGFqcWkxNmd2emhqanRzNmt0bWZ5bGl0cGpsanZ3aCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/10tIjpzIu8fe0/giphy.gif'
+            },
+            {
+                message: '¡Por favooooor! 😭',
+                gif: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYjF0OWFlcjVlNmViaGdkbmZ4dWd0NTh6aGRoYWQ1d3FubHFuYmF2ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/6uGhT1O4sxpi8/giphy.gif'
+            }
+        ];
+
+        // Emojis para cada nivel
+        const sadEmojis = [
+            [],
+            ['🥺'],
+            ['😢', '🥺', '😿'],
+            ['😭', '💔', '😢', '🥺', '💧']
+        ];
+
+        function createFallingEmoji(emoji) {
+            const el = document.createElement('div');
+            el.className = 'emoji';
+            el.textContent = emoji;
+            el.style.left = Math.random() * 90 + 5 + 'vw';
+            el.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 5000);
+        }
+
+        function createFloatingHeart(x, y) {
+            const hearts = ['❤️', '💕', '💖', '💗'];
+            const el = document.createElement('div');
+            el.className = 'heart-float';
+            el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 4000);
+        }
+
+        function rainEmojis(emojis, count = 10) {
+            for (let i = 0; i < count; i++) {
+                setTimeout(() => {
+                    const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+                    createFallingEmoji(emoji);
+                }, i * 150);
+            }
+        }
+
+        function fireHearts() {
+            const duration = 3000;
+            const end = Date.now() + duration;
+            const heartShape = confetti.shapeFromText({ text: '❤️' });
+
+            // Explosión inicial moderada
+            confetti({
+                particleCount: 50,
+                spread: 100,
+                origin: { y: 0.6 },
+                shapes: [heartShape],
+                scalar: 2,
+                ticks: 150
+            });
+
+            // Confeti lateral continuo pero suave
+            (function frame() {
+                confetti({
+                    particleCount: 2,
+                    angle: 60,
+                    spread: 40,
+                    origin: { x: 0, y: 0.7 },
+                    shapes: [heartShape],
+                    scalar: 1.5
+                });
+                confetti({
+                    particleCount: 2,
+                    angle: 120,
+                    spread: 40,
+                    origin: { x: 1, y: 0.7 },
+                    shapes: [heartShape],
+                    scalar: 1.5
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+
+            // Algunas explosiones extra espaciadas
+            setTimeout(() => {
+                confetti({
+                    particleCount: 30,
+                    spread: 70,
+                    origin: { x: 0.3, y: 0.5 },
+                    shapes: [heartShape],
+                    scalar: 1.5
+                });
+            }, 500);
+
+            setTimeout(() => {
+                confetti({
+                    particleCount: 30,
+                    spread: 70,
+                    origin: { x: 0.7, y: 0.5 },
+                    shapes: [heartShape],
+                    scalar: 1.5
+                });
+            }, 1000);
+        }
+
+        let isRunning = false;
+        let runTimeout = null;
+
+        function makeNoButtonRun(e) {
+            if (noCount < 3) return;
+
+            const btn = noBtn;
+            const rect = btn.getBoundingClientRect();
+            const btnCenterX = rect.left + rect.width / 2;
+            const btnCenterY = rect.top + rect.height / 2;
+
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+
+            const distance = Math.sqrt(
+                Math.pow(mouseX - btnCenterX, 2) +
+                Math.pow(mouseY - btnCenterY, 2)
+            );
+
+            // Zona de nerviosismo (150-200px)
+            if (distance < 200 && distance >= 100) {
+                btn.classList.add('nervous');
+                btn.classList.remove('scared');
+            }
+            // Zona de miedo (100-150px)
+            else if (distance < 100 && distance >= 60) {
+                btn.classList.remove('nervous');
+                btn.classList.add('scared');
+            }
+            // Zona de huida (<60px)
+            else if (distance < 60 && !isRunning) {
+                isRunning = true;
+                btn.classList.remove('nervous', 'scared');
+
+                // Calcular dirección de huida (opuesta al ratón)
+                const dx = btnCenterX - mouseX;
+                const dy = btnCenterY - mouseY;
+                const angle = Math.atan2(dy, dx);
+
+                // Distancia de huida (más lejos cuanto más cerca esté el ratón)
+                const fleeDistance = 150 + Math.random() * 150;
+
+                let newX = btnCenterX + Math.cos(angle) * fleeDistance - rect.width / 2;
+                let newY = btnCenterY + Math.sin(angle) * fleeDistance - rect.height / 2;
+
+                // Añadir algo de aleatoriedad
+                newX += (Math.random() - 0.5) * 100;
+                newY += (Math.random() - 0.5) * 100;
+
+                // Mantener dentro de la pantalla
+                const margin = 20;
+                const maxX = window.innerWidth - rect.width - margin;
+                const maxY = window.innerHeight - rect.height - margin;
+
+                // Si se sale de la pantalla, ir al lado opuesto
+                if (newX < margin || newX > maxX) {
+                    newX = newX < margin ? maxX - Math.random() * 100 : margin + Math.random() * 100;
+                }
+                if (newY < margin || newY > maxY) {
+                    newY = newY < margin ? maxY - Math.random() * 100 : margin + Math.random() * 100;
+                }
+
+                newX = Math.max(margin, Math.min(newX, maxX));
+                newY = Math.max(margin, Math.min(newY, maxY));
+
+                btn.classList.add('running');
+                btn.style.left = newX + 'px';
+                btn.style.top = newY + 'px';
+
+                // Cooldown para evitar movimientos locos
+                clearTimeout(runTimeout);
+                runTimeout = setTimeout(() => {
+                    isRunning = false;
+                }, 350);
+            }
+            // Fuera de todas las zonas
+            else if (distance >= 200) {
+                btn.classList.remove('nervous', 'scared');
+            }
+        }
+
+        yesBtn.addEventListener('click', (e) => {
+            mainContent.classList.add('hidden');
+            successContainer.style.display = 'block';
+            body.className = 'bg-success';
+            mainContainer.classList.remove('sad');
+
+            fireHearts();
+
+            // Corazones flotando desde el click
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    createFloatingHeart(
+                        e.clientX + (Math.random() - 0.5) * 100,
+                        e.clientY + (Math.random() - 0.5) * 50
+                    );
+                }, i * 200);
+            }
+
+            // Corazones periódicos pero suaves
+            let heartInterval = setInterval(() => {
+                createFloatingHeart(
+                    Math.random() * window.innerWidth,
+                    window.innerHeight
+                );
+            }, 400);
+
+            // Parar después de un rato
+            setTimeout(() => clearInterval(heartInterval), 8000);
+        });
+
+        noBtn.addEventListener('click', () => {
+            noCount++;
+
+            // Shake del container
+            mainContainer.classList.add('shake');
+            setTimeout(() => mainContainer.classList.remove('shake'), 500);
+
+            // Actualizar estado visual
+            const stateIndex = Math.min(noCount, states.length - 1);
+            question.textContent = states[stateIndex].message;
+            bearGif.src = states[stateIndex].gif;
+
+            // Cambiar fondo (oscurecer)
+            body.className = `bg-level-${Math.min(noCount, 3)}`;
+
+            // Texto más triste
+            if (noCount >= 2) {
+                question.classList.add('sad-text');
+                mainContainer.classList.add('sad');
+            }
+
+            // Actualizar tamaño botón Sí
+            const yesIndex = Math.min(noCount, yesSizes.length - 1);
+            yesBtn.style.padding = yesSizes[yesIndex].padding;
+            yesBtn.style.fontSize = yesSizes[yesIndex].fontSize;
+
+            // Actualizar tamaño botón No
+            const noIndex = Math.min(noCount, noSizes.length - 1);
+            noBtn.style.padding = noSizes[noIndex].padding;
+            noBtn.style.fontSize = noSizes[noIndex].fontSize;
+
+            // Emojis cayendo
+            if (noCount >= 1) {
+                const emojiIndex = Math.min(noCount, sadEmojis.length - 1);
+                rainEmojis(sadEmojis[emojiIndex], 8 + noCount * 3);
+            }
+
+            // Efectos nivel 3+
+            if (noCount >= 3) {
+                yesBtn.classList.add('pulse', 'glow');
+            }
+        });
+
+        document.addEventListener('mousemove', makeNoButtonRun);
+    </script>
+</body>
+</html>
